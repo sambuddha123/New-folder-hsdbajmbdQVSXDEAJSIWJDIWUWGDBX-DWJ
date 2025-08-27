@@ -1,0 +1,35 @@
+from tkinter import *
+
+root = Tk()
+root.title("Interest Calculator App")
+root.geometry("500x400")
+root.configure(bg="lightblue")
+x=Label(root,text="interest Calculator App",bg="lightblue",fg="black")
+def calculate_interest():
+    try:
+        p=float(p_entry.get())
+        r=float(r_entry.get())
+        t=float(t_entry.get())
+        interest=(p*r*t)/100
+        result_label.config(text=f"Interest: {interest:.2f}")
+    except ValueError:
+        result_label.config(text="Invalid input. Please enter numeric values.")
+x=Label(root,text="interest Calculator App\n\n",bg="lightblue",fg="black")
+x.pack(padx=10,pady=10)
+p_label=Label(root,text="Principal Amount (P):",bg="lightblue")
+p_label.pack(pady=5)
+p_entry=Entry(root)
+p_entry.pack(pady=5)
+r_label=Label(root,text="Rate of Interest (R):",bg="lightblue")
+r_label.pack(pady=5)
+r_entry=Entry(root)
+r_entry.pack(pady=5)
+t_label=Label(root,text="Time (T) in years:",bg="lightblue")
+t_label.pack(pady=5)
+t_entry=Entry(root)
+t_entry.pack(pady=5)
+calc_button=Button(root,text="Calculate Interest",command=calculate_interest)
+calc_button.pack(pady=10)
+result_label=Label(root,text="Interest: ",bg="lightblue",font=("Arial",14))
+result_label.pack(pady=10)
+root.mainloop()
